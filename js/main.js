@@ -90,6 +90,35 @@
     }
   }
 
+  /* ---------- Football page: live record numbers from the project's repository ----------
+     The football workflow writes results/live_record.json after each update. If it cannot be
+     loaded or looks wrong, the block stays hidden and the page reads as before. */
+  const LIVE_RECORD_URL = "https://raw.githubusercontent.com/BillyGeros94/football-odds-predictor/main/results/live_record.json";
+  function initLiveRecord() {
+    const box = document.querySelector("[data-live-record]");
+    if (!box) return;
+    const ctrl = new AbortController();
+    setTimeout(() => ctrl.abort(), 8000);
+    fetch(LIVE_RECORD_URL, { cache: "no-cache", signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const ll = d && d.log_loss;
+        const nums = ll && [ll.model, ll.market_prematch, ll.market_closing];
+        if (!d || !(d.matches_scored > 0) || !nums || !nums.every((v) => Number.isFinite(v) && v > 0 && v < 3)) return;
+        const set = (key, text) => { const el = box.querySelector(`[data-live="${key}"]`); if (el) el.textContent = text; };
+        set("model", ll.model.toFixed(4));
+        set("market_prematch", ll.market_prematch.toFixed(4));
+        set("market_closing", ll.market_closing.toFixed(4));
+        set("matches_scored", String(d.matches_scored));
+        const day = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        box.querySelector("[data-live-note]").textContent =
+          `Matches played ${day(d.first_match)} – ${day(d.last_match)}. Updated ${day(String(d.updated_utc).slice(0, 10))} ` +
+          `by the project's workflow. Early numbers move a lot; they settle over a few hundred matches.`;
+        box.hidden = false;
+      })
+      .catch(() => {});
+  }
+
   /* ---------- Numbers that change with time (the HTML holds a fallback) ---------- */
   function initDates() {
     const now = new Date();
@@ -447,6 +476,7 @@
   initClock();
   initDates();
   initAnalytics();
+  initLiveRecord();
   initReveal();
   initGhostWord();
   initStrip();

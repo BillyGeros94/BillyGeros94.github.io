@@ -955,3 +955,16 @@ code {
   .tag, .prose th { font-size: .7rem; }
   .post-nav-next { grid-column: auto; }
 }
+
+/* ---------- 15. Live record on the football page ---------- */
+.live-record {
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface);
+}
+.live-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.live-stat { display: flex; flex-direction: column; gap: .4rem; padding-top: .9rem; border-top: 1px solid var(--line-strong); }
+.live-num { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 300; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.live-record .note { margin: 0; }
+@media (max-width: 640px) { .live-grid { grid-template-columns: repeat(2, 1fr); } }
