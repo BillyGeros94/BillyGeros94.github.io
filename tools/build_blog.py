@@ -163,8 +163,8 @@ def shell(title, description, url, body, noindex, og_type="website"):
 {body}
 
   <footer class="footer">
-    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>{date.today().year}</span></span>
-    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <span class="mono muted">© <span data-year>{date.today().year}</span> Vasilis Gerontatis. All rights reserved.</span>
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
     <a class="mono" href="#main">Back to top ↑</a>
   </footer>
 

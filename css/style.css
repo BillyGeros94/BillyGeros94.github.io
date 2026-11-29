@@ -651,6 +651,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
   .display br { display: none; } /* desktop line breaks wrap badly at phone width */
   .card-signal { min-height: 16rem; }
   .clock-line { display: none; }
+  .footer { flex-direction: column; align-items: flex-start; gap: .5rem; }
   .section-head { grid-template-columns: 1fr; }
   .strip-controls .mono:first-child { display: none; }
   .project { flex-basis: 84vw; }
