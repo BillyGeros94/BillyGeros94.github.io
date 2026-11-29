@@ -473,6 +473,13 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .posterior .curve-a { stroke: var(--muted); stroke-dasharray: 3 4; }
 .posterior .curve-b { stroke: var(--text); }
 .posterior line { stroke: var(--line-strong); }
+.posterior text { fill: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; }
+.posterior .lab { font-size: 11px; }
+.posterior .lab-b { fill: var(--text); }
+@media (max-width: 640px) {   /* the chart shrinks on phones: keep the two rates readable, drop the scale numbers */
+  .posterior text:not(.lab) { display: none; }
+  .posterior .lab { font-size: 17px; }
+}
 .sql {
   margin: 0;
   font-family: var(--font-mono); font-size: .72rem; line-height: 1.7;
@@ -730,6 +737,7 @@ code {
 .case-media img { width: 78%; transform: translateY(7%); }
 .case-media .type-tile { width: 100%; padding: clamp(1.5rem, 4vw, 3.5rem); }
 .case-media .type-big { font-size: clamp(4rem, 12vw, 10rem); }
+.case-media .posterior { max-width: 46rem; align-self: flex-end; }
 
 .case-stats { max-width: var(--max); margin: clamp(3rem, 6vw, 5rem) auto 0; padding: 0 var(--gutter); }
 .case-stats .stat-num { font-size: clamp(2.3rem, 4.2vw, 4rem); }
