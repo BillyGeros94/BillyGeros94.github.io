@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laws of the Game RAG · Vasilis Gerontatis</title>
+  <meta name="description" content="A retrieval-augmented generation app that answers questions on the IFAB Laws of the Game 2026/27 with cited passages: 19.5 of 21 correct, no confidently wrong answers.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://billygeros94.github.io/work/rag.html">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "system";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vasilis Gerontatis">
+  <meta property="og:title" content="Laws of the Game RAG · Vasilis Gerontatis">
+  <meta property="og:description" content="A retrieval-augmented generation app that answers questions on the IFAB Laws of the Game 2026/27 with cited passages: 19.5 of 21 correct, no confidently wrong answers.">
+  <meta property="og:url" content="https://billygeros94.github.io/work/rag.html">
+  <meta property="og:image" content="https://billygeros94.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="../index.html">Vasilis Gerontatis</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#contact">Contact</a>
+      <!-- blog:nav --><!-- /blog:nav -->
+    </nav>
+    <div class="topbar-right">
+      <span class="mono muted clock-line">Livadeia, GR · <span data-clock>--:--</span></span>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Main">
+      <a class="menu-link" href="../index.html#work"><span class="mono muted">01</span>Work</a>
+      <a class="menu-link" href="../index.html#about"><span class="mono muted">02</span>About</a>
+      <a class="menu-link" href="../index.html#stack"><span class="mono muted">03</span>Stack</a>
+      <a class="menu-link" href="../index.html#contact"><span class="mono muted">04</span>Contact</a>
+      <!-- blog:menu --><!-- /blog:menu -->
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-theme">
+        <span class="mono muted">Theme</span>
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
+      <span class="menu-socials">
+        <a class="mono" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+
+  <main id="main" class="case">
+    <!-- ============ Header ============ -->
+    <header class="case-head">
+      <a class="back mono" href="../index.html#work">← All work</a>
+      <span class="label">(02) — Case study</span>
+      <h1 class="case-title">Laws of the Game RAG<br><span class="dim">cited answers on football’s rulebook.</span></h1>
+      <div class="case-intro">
+        <p class="case-lede">A retrieval-augmented generation (RAG) app that answers questions about the IFAB Laws of the Game 2026/27. Every answer is drawn only from the retrieved passages and cites them with their pages, so it can be checked against the Laws.</p>
+        <dl class="facts case-meta">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Type</dt><dd>LLM · Retrieval · Evaluation</dd></div>
+          <div><dt>Stack</dt><dd>Python · ChromaDB · BM25</dd></div>
+          <div><dt>Models</dt><dd>bge-small-en-v1.5 · gpt-oss on Groq</dd></div>
+          <div><dt>Data</dt><dd>Laws 2026/27 · circulars · 275 pages</dd></div>
+        </dl>
+      </div>
+      <div class="case-links"><a class="pill pill-primary" href="https://laws-of-the-game-rag-jfwbcgzktfjpzuuyobpk2e.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> <a class="pill" href="https://github.com/BillyGeros94/laws-of-the-game-rag" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </header>
+
+    <figure class="case-hero reveal">
+      <div class="project-media case-media"><img src="../assets/work/rag.webp" alt="Laws of the Game Q&A app: a question box with example questions" width="1436" height="818" fetchpriority="high" draggable="false"></div>
+    </figure>
+
+    <div class="stats case-stats">
+        <div class="stat reveal"><span class="stat-num">19.5/21</span><span class="mono muted">Answers correct</span></div>
+        <div class="stat reveal"><span class="stat-num">0</span><span class="mono muted">Confidently wrong</span></div>
+        <div class="stat reveal"><span class="stat-num">5/5</span><span class="mono muted">Unanswerable refused</span></div>
+        <div class="stat reveal"><span class="stat-num">20/21</span><span class="mono muted">Relevant passage found</span></div>
+    </div>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(01) — Problem</span>
+        <h2 class="case-h reveal">Everyday questions,<br><span class="dim">rulebook answers.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>People ask about the rules in their own words (“dives to win a free kick”, “booked”), while the Laws use their own terms (simulation, caution). An answer has to be correct, grounded in the text and checkable, and the system has to refuse when the Laws do not say.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(02) — Data</span>
+        <h2 class="case-h reveal">275 pages,<br><span class="dim">cleaned and chunked by structure.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>The full Laws of the Game 2026/27, IFAB Circulars 32–34 and two trial protocols. Each page is extracted with pypdf, then running footers, page numbers and letterheads are removed.</p>
+        <p>The redline pages (170–192) are left out: extraction keeps struck-through words as ordinary words (“a maximum of six eight may be used”). The text is split into 296 chunks that follow the Laws’ own structure, Law › section › sub-heading, with 117 sub-headings found by their shape and checked by hand.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(03) — Approach</span>
+        <h2 class="case-h reveal">Search two ways,<br><span class="dim">grade, then answer.</span></h2>
+      </div>
+      <div class="case-body">
+        <ol class="flow mono"><li>Question</li><li>Embedding + keyword search</li><li>Fuse (RRF)</li><li>Grade (LLM)</li><li>Gate</li><li>Answer + citations</li></ol>
+        <ul class="points"><li><strong>Chunks that follow the Laws</strong> (300–1,500 characters), each with a larger context of up to 2,500: search on the small chunk, answer from the whole rule.</li><li><strong>Hybrid retrieval</strong>: embedding search for meaning, BM25 for exact rule wording, merged by reciprocal rank fusion. A short glossary maps fan terms to the Laws’ words and typos are corrected.</li><li><strong>A language model grades</strong> the 12 best results from 0 to 3; every passage graded 2 or more goes to the answer model, at most 6.</li><li><strong>A gate the grader does not control</strong>: when nothing is graded 2, the top 4 results still go to the answer model, which refuses if they do not answer. The prompt allows only the numbered sources and a fixed refusal sentence.</li></ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(04) — Results</span>
+        <h2 class="case-h reveal">19.5 of 21 correct,<br><span class="dim">none confidently wrong.</span></h2>
+      </div>
+      <div class="case-body">
+        <figure class="chart-fig">
+        <div class="chart-wide"><svg class="chart" viewBox="0 0 640 160" role="img" aria-labelledby="rag-tw rag-dw">
+          <title id="rag-tw">Answerable questions where a relevant passage reached the answer model</title>
+          <desc id="rag-dw">Embedding search 18 of 21, embedding plus keyword search 18 of 21, with language-model grading 20 of 21.</desc>
+          <line class="c-axis" x1="210" y1="8" x2="210" y2="150"/>
+          <g class="c-hit"><title>Embedding search: 18 of 21 (86%)</title><text class="c-label" x="0" y="33">Embedding search</text><path class="c-bar-dim" d="M210.0 18.0H523.1Q527.1 18.0 527.1 22.0V36.0Q527.1 40.0 523.1 40.0H210.0Z"/><text class="c-value" x="535.1" y="33">18 / 21</text></g><g class="c-hit"><title>Embedding + keyword: 18 of 21 (86%)</title><text class="c-label" x="0" y="79">Embedding + keyword</text><path class="c-bar-dim" d="M210.0 64.0H523.1Q527.1 64.0 527.1 68.0V82.0Q527.1 86.0 523.1 86.0H210.0Z"/><text class="c-value" x="535.1" y="79">18 / 21</text></g><g class="c-hit"><title>+ model grading (used): 20 of 21 (95%)</title><text class="c-label c-strong" x="0" y="125">+ model grading (used)</text><path class="c-bar" d="M210.0 110.0H558.4Q562.4 110.0 562.4 114.0V128.0Q562.4 132.0 558.4 132.0H210.0Z"/><text class="c-value c-strong" x="570.4" y="125">20 / 21</text></g>
+        </svg></div>
+          <div class="chart-narrow"><svg class="chart" viewBox="0 0 360 190" role="img" aria-labelledby="rag-tn rag-dn">
+          <title id="rag-tn">Answerable questions where a relevant passage reached the answer model</title>
+          <desc id="rag-dn">Embedding search 18 of 21, embedding plus keyword search 18 of 21, with language-model grading 20 of 21.</desc>
+          <line class="c-axis" x1="0" y1="8" x2="0" y2="180"/>
+          <g class="c-hit"><title>Embedding search: 18 of 21 (86%)</title><text class="c-label" x="0" y="16">Embedding search</text><path class="c-bar-dim" d="M0.0 22.0H253.1Q257.1 22.0 257.1 26.0V40.0Q257.1 44.0 253.1 44.0H0.0Z"/><text class="c-value" x="265.1" y="37">18 / 21</text></g><g class="c-hit"><title>Embedding + keyword: 18 of 21 (86%)</title><text class="c-label" x="0" y="74">Embedding + keyword</text><path class="c-bar-dim" d="M0.0 80.0H253.1Q257.1 80.0 257.1 84.0V98.0Q257.1 102.0 253.1 102.0H0.0Z"/><text class="c-value" x="265.1" y="95">18 / 21</text></g><g class="c-hit"><title>+ model grading (used): 20 of 21 (95%)</title><text class="c-label c-strong" x="0" y="132">+ model grading (used)</text><path class="c-bar" d="M0.0 138.0H281.7Q285.7 138.0 285.7 142.0V156.0Q285.7 160.0 281.7 160.0H0.0Z"/><text class="c-value c-strong" x="293.7" y="153">20 / 21</text></g>
+        </svg></div>
+          <figcaption class="mono muted">Fig. 01 — Answerable questions where a relevant passage reached the answer model.</figcaption>
+        </figure>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Measure (21 answerable questions)</th><th class="num">Result</th></tr></thead><tbody><tr class="is-strong"><td>Correct</td><td class="num">19.5 (93%)</td></tr><tr><td>Grounded</td><td class="num">21 (100%)</td></tr><tr><td>Cited</td><td class="num">19 (90%)</td></tr><tr><td>Refused although answerable</td><td class="num">1</td></tr><tr><td>Confidently wrong</td><td class="num">0</td></tr><tr><td>Unanswerable questions refused</td><td class="num">5 / 5</td></tr></tbody></table></div>
+        <p>Grading made the difference: both searches miss the simulation rule for “dives to win a free kick”, and the grader finds it.</p>
+        <p><em>Read these numbers with care.</em> There are only 26 questions, the system was tuned on them, and each was run once. A larger set the system was not tuned on is in preparation.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(05) — What I learned</span>
+        <h2 class="case-h reveal">Failures are<br><span class="dim">the useful part.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Questions that need two rules</strong> can fail: a ball touching the referee and going into the goal needs Law 9 and the dropped-ball procedure, and the grader kept only one.</li><li><strong>False premises</strong> are not always challenged: “six seconds” got the real rule (eight) but no correction.</li><li><strong>The grader sometimes scores everything 0</strong>, which is why the gate does not refuse on grades alone; all three such questions were still answered correctly.</li><li><strong>Limits</strong>: diagrams are lost in extraction, English only, and one free API key serves about three questions a minute.</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ Next project ============ -->
+    <a class="next-project" href="movies.html">
+      <span class="label">Next project</span>
+      <span class="next-title">Movie Recommender<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>2026</span></span>
+    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <a class="mono" href="#main">Back to top ↑</a>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

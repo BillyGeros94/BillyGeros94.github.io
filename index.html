@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vasilis Gerontatis: Data Scientist</title>
+  <meta name="description" content="Vasilis Gerontatis, data scientist and ML / AI engineer based in Greece. Selected work, stack and contact.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://billygeros94.github.io/">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Link previews (LinkedIn, Slack, WhatsApp, X). Absolute URLs: change them if the site address changes -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vasilis Gerontatis">
+  <meta property="og:title" content="Vasilis Gerontatis: Data Scientist">
+  <meta property="og:description" content="Data scientist and ML / AI engineer in Greece. Five end-to-end projects: football odds, RAG, recommenders, A/B testing and a financial data agent.">
+  <meta property="og:url" content="https://billygeros94.github.io/">
+  <meta property="og:image" content="https://billygeros94.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vasilis Gerontatis. Data scientist turning raw data into models people can use.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Who this site belongs to, for search engines (not shown on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vasilis Gerontatis",
+    "url": "https://billygeros94.github.io/",
+    "image": "https://billygeros94.github.io/assets/og.png",
+    "jobTitle": "Data Scientist",
+    "description": "Data scientist and ML / AI engineer: end-to-end machine-learning projects, from data to evaluated models and live apps.",
+    "email": "mailto:vgerontatis94@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Livadeia", "addressCountry": "GR" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Hellenic Open University" },
+      { "@type": "CollegeOrUniversity", "name": "National and Kapodistrian University of Athens" }
+    ],
+    "knowsAbout": ["Machine learning", "Data science", "Statistics", "Retrieval-augmented generation", "Recommender systems", "Python", "SQL", "R"],
+    "sameAs": [
+      "https://github.com/BillyGeros94",
+      "https://www.linkedin.com/in/vasilis-gerontatis-46169814a"
+    ]
+  }
+  </script>
+  <!-- Apply the saved theme before first paint, so the page never flashes the wrong colours -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "system";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="#top">Vasilis Gerontatis</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+      <!-- blog:nav --><!-- /blog:nav -->
+    </nav>
+    <div class="topbar-right">
+      <span class="mono muted clock-line">Livadeia, GR · <span data-clock>--:--</span></span>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Phone and tablet menu -->
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Main">
+      <a class="menu-link" href="#work"><span class="mono muted">01</span>Work</a>
+      <a class="menu-link" href="#about"><span class="mono muted">02</span>About</a>
+      <a class="menu-link" href="#stack"><span class="mono muted">03</span>Stack</a>
+      <a class="menu-link" href="#contact"><span class="mono muted">04</span>Contact</a>
+      <!-- blog:menu --><!-- /blog:menu -->
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-theme">
+        <span class="mono muted">Theme</span>
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
+      <span class="menu-socials">
+        <a class="mono" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ Hero: bento grid with a word that rises behind the cards ============ -->
+    <section class="stage" aria-label="Introduction">
+      <div class="stage-head">
+        <span class="mono muted">Portfolio_’26</span>
+        <span class="mono muted">[ Scroll to explore ]</span>
+      </div>
+      <div class="ghost" aria-hidden="true"><span data-ghost></span></div>
+
+      <div class="bento">
+        <article class="card card-intro reveal">
+          <span class="label">(00) — Introduction</span>
+          <h1 class="display">
+            Data scientist turning<br>
+            raw data into <em class="serif">models</em><br>
+            <span class="dim">people can use.</span>
+          </h1>
+          <p class="lede">I build end-to-end machine-learning projects, from collecting and cleaning the data to evaluated models and live apps.</p>
+          <span class="status"><i class="dot"></i>Open to Data Scientist, ML and AI Engineer roles</span>
+        </article>
+
+        <article class="card card-photo reveal" aria-label="Portrait">
+          <!-- Replace with assets/portrait.webp when the photo is ready -->
+          <div class="portrait-placeholder">
+            <span class="mono">VG</span>
+            <span class="mono muted small">Portrait · coming soon</span>
+          </div>
+        </article>
+
+        <article class="card card-facts reveal">
+          <span class="label">Based in</span>
+          <p class="big-fact">Livadeia,<br><span class="dim">Greece</span></p>
+          <dl class="mini-table">
+            <div><dt>Local time</dt><dd data-clock>--:--</dd></div>
+            <div><dt>Work</dt><dd>Remote · Hybrid</dd></div>
+          </dl>
+        </article>
+
+        <a class="card card-link card-work reveal" href="#work" data-word="Work">
+          <span class="label">(01)</span>
+          <span class="card-title">Selected work</span>
+          <span class="card-meta mono muted">05 projects</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <figure class="card card-signal reveal" aria-label="Animated figure: noisy points with a fitted curve">
+          <canvas data-signal></canvas>
+          <figcaption class="signal-caption mono muted">
+            <span>Fig. 01 — Noise → signal</span>
+            <span data-signal-fit>fit · r² 0.94</span>
+          </figcaption>
+        </figure>
+
+        <a class="card card-link card-about reveal" href="#about" data-word="About">
+          <span class="label">(02)</span>
+          <span class="card-title">About</span>
+          <span class="card-meta mono muted">Data science · Physics · Teaching</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card card-link card-stack reveal" href="#stack" data-word="Stack">
+          <span class="label">(03)</span>
+          <span class="card-title">Stack</span>
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <span>Python</span><span>SQL</span><span>R</span><span>scikit-learn</span><span>DuckDB</span><span>PostgreSQL</span><span>Streamlit</span><span>RAG</span>
+              <span>Python</span><span>SQL</span><span>R</span><span>scikit-learn</span><span>DuckDB</span><span>PostgreSQL</span><span>Streamlit</span><span>RAG</span>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card card-link card-cv reveal" href="assets/cv/Vasilis_Gerontatis_Resume_Data_Science.pdf" target="_blank" rel="noopener" data-word="Resume">
+          <span class="label">(04)</span>
+          <span class="card-title">Resume</span>
+          <span class="card-meta mono muted">PDF · 2 pages</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+
+        <a class="card card-link card-contact reveal" href="#contact" data-word="Contact">
+          <span class="label">(05)</span>
+          <span class="card-title">Contact</span>
+          <span class="card-meta mono muted">Reply within a day</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Work: horizontal strip ============ -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <span class="label">(01) — Selected work</span>
+        <h2 class="heading reveal">Five projects,<br><span class="dim">each one end to end.</span></h2>
+        <div class="strip-controls">
+          <span class="mono muted">[ Drag to explore ]</span>
+          <span class="mono counter"><span data-strip-index>01</span> / 05</span>
+          <button class="round" type="button" data-strip-prev aria-label="Previous project">←</button>
+          <button class="round" type="button" data-strip-next aria-label="Next project">→</button>
+        </div>
+      </div>
+
+      <div class="strip" data-strip tabindex="0" aria-label="Projects, scroll sideways">
+        <a class="project" href="work/football.html">
+          <div class="project-media"><img src="assets/work/football.webp" alt="Football Odds Predictor app: model performance on the final test, 74% of the gap to the market closed over 3,986 matches" width="1436" height="818" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="project-caption">
+            <span class="mono">(1)</span>
+            <div>
+              <h3>Football Odds Predictor</h3>
+              <span class="mono muted">Machine learning · Live app</span>
+              <span class="mono muted">2026</span>
+            </div>
+            <p class="project-note">Closed 74% of the gap between a baseline and bookmakers’ closing odds on 3,986 unseen matches.</p>
+          </div>
+        </a>
+
+        <a class="project" href="work/rag.html">
+          <div class="project-media"><img src="assets/work/rag.webp" alt="Laws of the Game RAG app: question box and example questions" width="1436" height="818" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="project-caption">
+            <span class="mono">(2)</span>
+            <div>
+              <h3>Laws of the Game RAG</h3>
+              <span class="mono muted">LLM · Retrieval · Citations</span>
+              <span class="mono muted">2026</span>
+            </div>
+            <p class="project-note">Cited answers on the IFAB Laws: 19.5 of 21 correct, no confidently wrong answers, all 5 unanswerable questions refused.</p>
+          </div>
+        </a>
+
+        <a class="project" href="work/movies.html">
+          <div class="project-media"><img src="assets/work/movies.webp" alt="Movie Recommender app: rate films to get recommendations" width="1436" height="818" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="project-caption">
+            <span class="mono">(3)</span>
+            <div>
+              <h3>Movie Recommender</h3>
+              <span class="mono muted">Recommender systems · Live app</span>
+              <span class="mono muted">2026</span>
+            </div>
+            <p class="project-note">Four recommenders built from scratch on 26M MovieLens ratings, tested on a temporal split.</p>
+          </div>
+        </a>
+
+        <a class="project" href="work/ab-test.html">
+          <div class="project-media project-media--type">
+            <!-- Typographic tile: two posterior distributions -->
+            <div class="type-tile">
+              <span class="mono muted">~290K users · landing-page test</span>
+              <svg class="posterior" viewBox="0 0 400 140" aria-hidden="true">
+                <path class="curve-a" d="M10 130 C 110 130, 140 20, 175 20 S 240 130, 340 130"/>
+                <path class="curve-b" d="M60 130 C 150 130, 180 34, 212 34 S 280 130, 390 130"/>
+                <line x1="0" y1="130.5" x2="400" y2="130.5"/>
+              </svg>
+              <span class="type-big">A <span class="dim">/</span> B</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="mono">(4)</span>
+            <div>
+              <h3>A/B Test Analysis</h3>
+              <span class="mono muted">Statistics · Frequentist + Bayesian</span>
+              <span class="mono muted">2025</span>
+            </div>
+            <p class="project-note">Frequentist and Bayesian analysis of ~290K users: no lift (p = 0.19), so the change was not deployed.</p>
+          </div>
+        </a>
+
+        <a class="project" href="#" aria-disabled="true">
+          <div class="project-media project-media--type">
+            <div class="type-tile">
+              <span class="mono muted">In progress · agent</span>
+              <pre class="sql" aria-hidden="true"><span class="muted">&gt; ask</span> Revenue growth, top EU banks, 2021–25?
+<span class="muted">&gt; sql</span>  SELECT company, year, revenue
+       FROM core_metrics
+       WHERE sector = 'Banks' …</pre>
+              <span class="type-big">Text <span class="dim">→</span> SQL</span>
+            </div>
+          </div>
+          <div class="project-caption">
+            <span class="mono">(5)</span>
+            <div>
+              <h3>Financial Data Agent</h3>
+              <span class="mono muted">AI agent · DuckDB · In progress</span>
+              <span class="mono muted">2026</span>
+            </div>
+            <p class="project-note">Answers questions on US and European company financials with SQL, tables and charts.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section id="about" class="section">
+      <div class="about">
+        <div class="about-left">
+          <span class="label">(02) — About</span>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Livadeia, GR</dd></div>
+            <div><dt>Education</dt><dd>MSc DSML · BSc Physics</dd></div>
+            <div><dt>Currently</dt><dd>Teaching · open to roles</dd></div>
+            <div><dt>Languages</dt><dd>EL · EN</dd></div>
+          </dl>
+        </div>
+        <div class="about-right">
+          <p class="fill-text" data-fill>I studied physics, then data science and machine learning. I like problems where the data is messy and the answer has to hold up: I build the pipeline, test the model honestly against a real baseline, and ship it as something people can use.</p>
+          <p class="lede">Outside of work I follow football closely, which is where two of my projects came from.</p>
+        </div>
+      </div>
+
+      <div class="stats stats-3">
+        <div class="stat reveal"><span class="stat-num">05</span><span class="mono muted">End-to-end projects</span></div>
+        <div class="stat reveal"><span class="stat-num">03</span><span class="mono muted">Live apps</span></div>
+        <div class="stat reveal"><span class="stat-num" data-teaching-since="2022">05</span><span class="mono muted">Years teaching</span></div>
+      </div>
+
+      <div class="timeline">
+        <span class="label">Experience & education</span>
+        <div class="row reveal"><span class="mono muted">2022 – now</span><span class="row-title">Physics, Maths, Programming &amp; Robotics Teacher</span><span class="muted">Secondary and tertiary levels</span><span class="mono muted right">Livadeia</span></div>
+        <div class="row reveal"><span class="mono muted">2024 – 26</span><span class="row-title">MSc Data Science &amp; Machine Learning</span><span class="muted">Hellenic Open University · 9.33 / 10</span><span class="mono muted right">Remote</span></div>
+        <div class="row reveal"><span class="mono muted">2012 – 21</span><span class="row-title">BSc Physics</span><span class="muted">NKUA · Electronic Physics &amp; Systems · thesis on pattern recognition</span><span class="mono muted right">Athens</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Stack ============ -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <span class="label">(03) — Stack</span>
+        <h2 class="heading reveal">Tools I use<br><span class="dim">day to day.</span></h2>
+      </div>
+      <!-- stack:start -->
+      <div class="stack-groups">
+        <div class="stack-group">
+          <span class="label">(01) Languages</span>
+          <div class="tiles">
+            <div class="tile reveal" style="--brand:#3776AB;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg></span><span class="tile-name">Python</span><span class="tile-role mono muted">Main language</span></div>
+            <div class="tile reveal" style="--brand:#276DC3;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg></span><span class="tile-name">R</span><span class="tile-role mono muted">Statistics</span></div>
+            <div class="tile reveal"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg></span><span class="tile-name">SQL</span><span class="tile-role mono muted">Queries</span></div>
+          </div>
+        </div>
+        <div class="stack-group">
+          <span class="label">(02) Machine learning</span>
+          <div class="tiles">
+            <div class="tile reveal" style="--brand:#F7931E;--on-brand:#0a0a09"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z"/></svg></span><span class="tile-name">scikit-learn</span><span class="tile-role mono muted">Classical ML</span></div>
+            <div class="tile reveal" style="--brand:#EE4C2C;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></svg></span><span class="tile-name">PyTorch</span><span class="tile-role mono muted">Deep learning</span></div>
+            <div class="tile reveal" style="--brand:#FF6F00;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603l6.168 3.564z"/></svg></span><span class="tile-name">TensorFlow</span><span class="tile-role mono muted">Deep learning</span></div>
+            <div class="tile reveal" style="--brand:#D00000;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 0H0v24h24V0zM8.45 5.16l.2.17v6.24l6.46-6.45h1.96l.2.4-5.14 5.1 5.47 7.94-.2.3h-1.94l-4.65-6.88-2.16 2.08v4.6l-.19.2H7l-.2-.2V5.33l.17-.17h1.48z"/></svg></span><span class="tile-name">Keras</span><span class="tile-role mono muted">Neural nets</span></div>
+          </div>
+        </div>
+        <div class="stack-group">
+          <span class="label">(03) Data</span>
+          <div class="tiles">
+            <div class="tile reveal" style="--brand:#150458;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg></span><span class="tile-name">pandas</span><span class="tile-role mono muted">Dataframes</span></div>
+            <div class="tile reveal" style="--brand:#013243;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z"/></svg></span><span class="tile-name">NumPy</span><span class="tile-role mono muted">Arrays</span></div>
+            <div class="tile reveal" style="--brand:#F37626;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.157 22.201A1.784 1.799 0 0 1 5.374 24a1.784 1.799 0 0 1-1.784-1.799 1.784 1.799 0 0 1 1.784-1.799 1.784 1.799 0 0 1 1.783 1.799zM20.582 1.427a1.415 1.427 0 0 1-1.415 1.428 1.415 1.427 0 0 1-1.416-1.428A1.415 1.427 0 0 1 19.167 0a1.415 1.427 0 0 1 1.415 1.427zM4.992 3.336A1.047 1.056 0 0 1 3.946 4.39a1.047 1.056 0 0 1-1.047-1.055A1.047 1.056 0 0 1 3.946 2.28a1.047 1.056 0 0 1 1.046 1.056zm7.336 1.517c3.769 0 7.06 1.38 8.768 3.424a9.363 9.363 0 0 0-3.393-4.547 9.238 9.238 0 0 0-5.377-1.728A9.238 9.238 0 0 0 6.95 3.73a9.363 9.363 0 0 0-3.394 4.547c1.713-2.04 5.004-3.424 8.772-3.424zm.001 13.295c-3.768 0-7.06-1.381-8.768-3.425a9.363 9.363 0 0 0 3.394 4.547A9.238 9.238 0 0 0 12.33 21a9.238 9.238 0 0 0 5.377-1.729 9.363 9.363 0 0 0 3.393-4.547c-1.712 2.044-5.003 3.425-8.772 3.425Z"/></svg></span><span class="tile-name">Jupyter</span><span class="tile-role mono muted">Exploration</span></div>
+            <div class="tile reveal" style="--brand:#4169E1;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg></span><span class="tile-name">PostgreSQL</span><span class="tile-role mono muted">Database</span></div>
+            <div class="tile reveal" style="--brand:#FFF000;--on-brand:#0a0a09"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.363 0 0 5.363 0 12s5.363 12 12 12 12-5.363 12-12S18.637 0 12 0zM9.502 7.03a4.974 4.974 0 0 1 4.97 4.97 4.974 4.974 0 0 1-4.97 4.97A4.974 4.974 0 0 1 4.532 12a4.974 4.974 0 0 1 4.97-4.97zm6.563 3.183h2.351c.98 0 1.787.782 1.787 1.762s-.807 1.789-1.787 1.789h-2.351v-3.551z"/></svg></span><span class="tile-name">DuckDB</span><span class="tile-role mono muted">Analytics DB</span></div>
+          </div>
+        </div>
+        <div class="stack-group">
+          <span class="label">(04) AI &amp; retrieval</span>
+          <div class="tiles">
+            <div class="tile reveal" style="--brand:#FFD21E;--on-brand:#0a0a09"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></span><span class="tile-name">Hugging Face</span><span class="tile-role mono muted">Embeddings</span></div>
+            <div class="tile reveal"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6.2 15.4 10.8 7.6M13.6 7.3l4.2 6.2M7 17.3l10-1.9"/></svg></span><span class="tile-name">ChromaDB</span><span class="tile-role mono muted">Vector search</span></div>
+            <div class="tile reveal" style="--brand:#D97757;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="tile-name">Claude Code</span><span class="tile-role mono muted">AI-assisted dev</span></div>
+          </div>
+        </div>
+        <div class="stack-group">
+          <span class="label">(05) Ship &amp; automate</span>
+          <div class="tiles">
+            <div class="tile reveal" style="--brand:#009688;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg></span><span class="tile-name">FastAPI</span><span class="tile-role mono muted">APIs</span></div>
+            <div class="tile reveal" style="--brand:#FF4B4B;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z"/></svg></span><span class="tile-name">Streamlit</span><span class="tile-role mono muted">Live apps</span></div>
+            <div class="tile reveal" style="--brand:#0A9EDC;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6152 0v.8867h3.8399V0zm5.0215 0v.8867h3.8418V0zm4.957 0v.8867h3.8418V0zm4.9356 0v.8867h3.8418V0zM2.4473 1.8945a.935.935 0 0 0-.9356.9356c0 .517.4185.9375.9356.9375h19.1054c.5171 0 .9356-.4204.9356-.9375a.935.935 0 0 0-.9356-.9356zm.168 2.8477V24H6.455V4.7422zm5.0214 0V20.543h3.8418V4.7422zm4.957 0V15.291h3.8497V4.7422zm4.9356 0v6.4941h3.8418V4.7422z"/></svg></span><span class="tile-name">pytest</span><span class="tile-role mono muted">Testing</span></div>
+            <div class="tile reveal" style="--brand:#2088FF;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg></span><span class="tile-name">GitHub Actions</span><span class="tile-role mono muted">Pipelines</span></div>
+            <div class="tile reveal" style="--brand:#F03C2E;--on-brand:#ffffff"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg></span><span class="tile-name">Git</span><span class="tile-role mono muted">Version control</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- stack:end -->
+    </section>
+
+    <!-- blog:latest --><!-- /blog:latest -->
+
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="section contact">
+      <span class="label">(04) — Contact</span>
+      <h2 class="mega reveal">Let’s talk<span class="stop" aria-hidden="true"></span></h2>
+      <div class="contact-row">
+        <button class="pill pill-primary" type="button" data-copy="vgerontatis94@gmail.com">
+          <span data-copy-label>Copy email</span>
+        </button>
+        <a class="pill" href="mailto:vgerontatis94@gmail.com">Email me ↗</a>
+        <a class="pill" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill" href="assets/cv/Vasilis_Gerontatis_Resume_Data_Science.pdf" target="_blank" rel="noopener">Resume · Data Science ↗</a>
+        <a class="pill" href="assets/cv/Vasilis_Gerontatis_Resume_AI_ML.pdf" target="_blank" rel="noopener">Resume · AI / ML ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>2026</span></span>
+    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <a class="mono" href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

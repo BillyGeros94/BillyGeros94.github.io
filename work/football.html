@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Football Odds Predictor · Vasilis Gerontatis</title>
+  <meta name="description" content="Win, draw and loss probabilities for Premier League and Championship matches, tested walk-forward against bookmakers' closing odds and published automatically.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://billygeros94.github.io/work/football.html">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "system";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vasilis Gerontatis">
+  <meta property="og:title" content="Football Odds Predictor · Vasilis Gerontatis">
+  <meta property="og:description" content="Win, draw and loss probabilities for Premier League and Championship matches, tested walk-forward against bookmakers' closing odds and published automatically.">
+  <meta property="og:url" content="https://billygeros94.github.io/work/football.html">
+  <meta property="og:image" content="https://billygeros94.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="../index.html">Vasilis Gerontatis</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#contact">Contact</a>
+      <!-- blog:nav --><!-- /blog:nav -->
+    </nav>
+    <div class="topbar-right">
+      <span class="mono muted clock-line">Livadeia, GR · <span data-clock>--:--</span></span>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Main">
+      <a class="menu-link" href="../index.html#work"><span class="mono muted">01</span>Work</a>
+      <a class="menu-link" href="../index.html#about"><span class="mono muted">02</span>About</a>
+      <a class="menu-link" href="../index.html#stack"><span class="mono muted">03</span>Stack</a>
+      <a class="menu-link" href="../index.html#contact"><span class="mono muted">04</span>Contact</a>
+      <!-- blog:menu --><!-- /blog:menu -->
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-theme">
+        <span class="mono muted">Theme</span>
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
+      <span class="menu-socials">
+        <a class="mono" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+
+  <main id="main" class="case">
+    <!-- ============ Header ============ -->
+    <header class="case-head">
+      <a class="back mono" href="../index.html#work">← All work</a>
+      <span class="label">(01) — Case study</span>
+      <h1 class="case-title">Football Odds Predictor<br><span class="dim">priced by a model, tested against the market.</span></h1>
+      <div class="case-intro">
+        <p class="case-lede">Win, draw and loss probabilities and fair odds for Premier League and Championship matches, tested against bookmakers’ closing odds and published automatically as soon as new fixtures appear.</p>
+        <dl class="facts case-meta">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Type</dt><dd>Machine learning · Live app</dd></div>
+          <div><dt>Stack</dt><dd>Python · PostgreSQL · scikit-learn</dd></div>
+          <div><dt>Also</dt><dd>SQL window functions · Streamlit · GitHub Actions</dd></div>
+          <div><dt>Data</dt><dd>10,500+ matches since 2015/16</dd></div>
+        </dl>
+      </div>
+      <div class="case-links"><a class="pill pill-primary" href="https://football-odds-predictor-billygeros.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> <a class="pill" href="https://github.com/BillyGeros94/football-odds-predictor" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </header>
+
+    <figure class="case-hero reveal">
+      <div class="project-media case-media"><img src="../assets/work/football.webp" alt="Football Odds Predictor app, model performance page: 74% of the gap to the market closed, log loss 1.0229, 3,986 test matches" width="1436" height="818" fetchpriority="high" draggable="false"></div>
+    </figure>
+
+    <div class="stats case-stats">
+        <div class="stat reveal"><span class="stat-num">74%</span><span class="mono muted">Gap to the market closed</span></div>
+        <div class="stat reveal"><span class="stat-num">1.0229</span><span class="mono muted">Log loss · market 1.0054</span></div>
+        <div class="stat reveal"><span class="stat-num">3,986</span><span class="mono muted">Unseen test matches</span></div>
+        <div class="stat reveal"><span class="stat-num">Hourly</span><span class="mono muted">Checks for new fixtures</span></div>
+    </div>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(01) — Problem</span>
+        <h2 class="case-h reveal">Can a model price matches<br><span class="dim">close to the bookmakers?</span></h2>
+      </div>
+      <div class="case-body">
+        <p>Bookmakers’ closing odds are the hardest benchmark in football: they include team news, line-ups and the money of everyone betting. The question was how close a model can get using only results, shots on target and team ratings.</p>
+        <p>The test had to be fair: the model is judged on matches it never saw, against the market, and the test is run once.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(02) — Data</span>
+        <h2 class="case-h reveal">Every match since 2015/16,<br><span class="dim">in PostgreSQL.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>Results, shots on target and market odds for every Premier League and Championship match since 2015/16: over 10,500 matches and 59 teams, from football-data.co.uk.</p>
+        <p>Reloading is safe. New matches are added and stored ones are updated in place (<code>ON CONFLICT DO UPDATE</code>), so a result the source corrects later is picked up. Odds are never used as inputs, only as the benchmark.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(03) — Approach</span>
+        <h2 class="case-h reveal">Ratings, form,<br><span class="dim">and a walk-forward test.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Elo ratings</strong>: one strength number per team on one scale for both leagues, so promoted and relegated teams keep their rating. Bigger wins move ratings more, and each summer every rating moves 40% of the way back to its league’s average.</li><li><strong>Form in SQL</strong>: each team’s averages over its previous 5 matches, computed with window functions (<code>ROWS BETWEEN 5 PRECEDING AND 1 PRECEDING</code>), so a match never sees its own result.</li><li><strong>Two models, averaged</strong>: logistic regression and gradient boosting on the Elo difference and shots on target. Fair odds are 1 / probability, with no bookmaker margin.</li><li><strong>Walk-forward</strong>: each season is predicted using only the seasons before it. Every choice was made on 2019/20–2021/22; the final test then ran once.</li></ul>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Step</th><th>Change</th><th class="num">Log loss</th></tr></thead><tbody><tr><td>Start</td><td>Logistic regression on plain Elo</td><td class="num">1.0348</td></tr><tr><td>Elo</td><td>Margin of victory and the summer pull-back</td><td class="num">1.0309</td></tr><tr><td>Features</td><td>Added shots on target</td><td class="num">1.0293</td></tr><tr><td>Boosting</td><td>Tuned: few, shallow trees learning slowly</td><td class="num">1.0292</td></tr><tr class="is-strong"><td>Final</td><td>Average of logistic regression and boosting</td><td class="num">1.0271</td></tr></tbody></table></div>
+        <p class="note mono muted">Measured on the tuning seasons, 2019/20–2021/22. Lower is better.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(04) — Results</span>
+        <h2 class="case-h reveal">74% of the gap closed,<br><span class="dim">on matches it never saw.</span></h2>
+      </div>
+      <div class="case-body">
+        <figure class="chart-fig">
+        <div class="chart-wide"><svg class="chart" viewBox="0 0 640 160" role="img" aria-labelledby="fb-tw fb-dw">
+          <title id="fb-tw">Log loss on the final test</title>
+          <desc id="fb-dw">Baseline 1.0733, main model 1.0229, bookmakers' closing odds 1.0054. The model closes 74% of the gap between the baseline and the market.</desc>
+          <line class="c-grid" x1="20.0" y1="34" x2="20.0" y2="126"/><text class="c-tick" x="20.0" y="146" text-anchor="middle">1.00</text><line class="c-grid" x1="170.0" y1="34" x2="170.0" y2="126"/><text class="c-tick" x="170.0" y="146" text-anchor="middle">1.02</text><line class="c-grid" x1="320.0" y1="34" x2="320.0" y2="126"/><text class="c-tick" x="320.0" y="146" text-anchor="middle">1.04</text><line class="c-grid" x1="470.0" y1="34" x2="470.0" y2="126"/><text class="c-tick" x="470.0" y="146" text-anchor="middle">1.06</text><line class="c-grid" x1="620.0" y1="34" x2="620.0" y2="126"/><text class="c-tick" x="620.0" y="146" text-anchor="middle">1.08</text>
+          <line class="c-gap" x1="60.5" y1="92" x2="569.7" y2="92"/>
+          <line class="c-closed" x1="191.7" y1="92" x2="569.7" y2="92"/>
+          <text class="c-note" x="380.7" y="114" text-anchor="middle">74% of the gap closed</text>
+          <g class="c-hit"><title>Bookmakers' closing odds: 1.0054</title><circle class="c-dot-mid" cx="60.5" cy="92" r="6"/>
+          <text class="c-label" x="56.5" y="76" text-anchor="start">Market 1.0054</text></g>
+          <g class="c-hit"><title>Main model: 1.0229</title><circle class="c-dot" cx="191.7" cy="92" r="6"/>
+          <text class="c-label c-strong" x="191.7" y="52" text-anchor="middle">Model 1.0229</text></g>
+          <g class="c-hit"><title>Baseline (historical rates): 1.0733</title><circle class="c-dot-dim" cx="569.7" cy="92" r="6"/>
+          <text class="c-label" x="573.7" y="76" text-anchor="end">Baseline 1.0733</text></g>
+        </svg></div>
+          <div class="chart-narrow"><svg class="chart" viewBox="0 0 360 160" role="img" aria-labelledby="fb-tn fb-dn">
+          <title id="fb-tn">Log loss on the final test</title>
+          <desc id="fb-dn">Baseline 1.0733, main model 1.0229, bookmakers' closing odds 1.0054. The model closes 74% of the gap between the baseline and the market.</desc>
+          <line class="c-grid" x1="20.0" y1="34" x2="20.0" y2="126"/><text class="c-tick" x="20.0" y="146" text-anchor="middle">1.00</text><line class="c-grid" x1="100.0" y1="34" x2="100.0" y2="126"/><text class="c-tick" x="100.0" y="146" text-anchor="middle">1.02</text><line class="c-grid" x1="180.0" y1="34" x2="180.0" y2="126"/><text class="c-tick" x="180.0" y="146" text-anchor="middle">1.04</text><line class="c-grid" x1="260.0" y1="34" x2="260.0" y2="126"/><text class="c-tick" x="260.0" y="146" text-anchor="middle">1.06</text><line class="c-grid" x1="340.0" y1="34" x2="340.0" y2="126"/><text class="c-tick" x="340.0" y="146" text-anchor="middle">1.08</text>
+          <line class="c-gap" x1="41.6" y1="92" x2="313.2" y2="92"/>
+          <line class="c-closed" x1="111.6" y1="92" x2="313.2" y2="92"/>
+          <text class="c-note" x="212.4" y="114" text-anchor="middle">74% of the gap closed</text>
+          <g class="c-hit"><title>Bookmakers' closing odds: 1.0054</title><circle class="c-dot-mid" cx="41.6" cy="92" r="6"/>
+          <text class="c-label" x="37.6" y="76" text-anchor="start">Market 1.0054</text></g>
+          <g class="c-hit"><title>Main model: 1.0229</title><circle class="c-dot" cx="111.6" cy="92" r="6"/>
+          <text class="c-label c-strong" x="111.6" y="52" text-anchor="middle">Model 1.0229</text></g>
+          <g class="c-hit"><title>Baseline (historical rates): 1.0733</title><circle class="c-dot-dim" cx="313.2" cy="92" r="6"/>
+          <text class="c-label" x="317.2" y="76" text-anchor="end">Baseline 1.0733</text></g>
+        </svg></div>
+          <figcaption class="mono muted">Fig. 01 — Log loss on the final test, 2022/23 to 8 Nov 2026. Lower is better.</figcaption>
+        </figure>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="num">Log loss</th><th class="num">Brier</th><th class="num">Calibration error</th></tr></thead><tbody><tr><td>Bookmakers’ closing odds</td><td class="num">1.0054</td><td class="num">0.6019</td><td class="num">0.0092</td></tr><tr><td>Logistic regression</td><td class="num">1.0219</td><td class="num">0.6129</td><td class="num">0.0088</td></tr><tr class="is-strong"><td>Average of both (main model)</td><td class="num">1.0229</td><td class="num">0.6134</td><td class="num">0.0096</td></tr><tr><td>Gradient boosting</td><td class="num">1.0270</td><td class="num">0.6156</td><td class="num">0.0092</td></tr><tr><td>Baseline (historical rates)</td><td class="num">1.0733</td><td class="num">0.6494</td><td class="num">—</td></tr></tbody></table></div>
+        <ul class="points"><li><strong>It closes 74% of the gap</strong> between the baseline and the closing odds.</li><li><strong>Its probabilities are as well calibrated as the bookmakers’</strong>: when it says 60%, the outcome happens about 60% of the time.</li><li><strong>It does not beat the market</strong>, which was expected.</li><li><strong>An honest note</strong>: the average was chosen on the tuning seasons. On the final test, logistic regression alone was slightly better (1.0219 against 1.0229), within noise; switching after seeing the test would defeat its purpose, so the average stays.</li></ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(05) — Live record</span>
+        <h2 class="case-h reveal">Published before kick-off,<br><span class="dim">scored after.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>Since November 2026 a GitHub Actions workflow checks every hour whether football-data’s files have changed, using headers only, and runs the full update only when they have. Each run’s predictions are committed to the repository, so the public git history shows they were made before kick-off.</p>
+        <p>Once the matches are played they are scored against two benchmarks on the same games: the pre-match odds and the closing odds. The live record and season simulations are in the app.</p>
+        <figure class="shot"><img src="../assets/work/football-live.webp" alt="Live record page of the app: running log loss of the model against the market" width="1436" height="818" loading="lazy"><figcaption class="mono muted">The live record in the app, 27 Nov 2026, after the first 34 scored matches. Early values move a lot.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(06) — What I learned</span>
+        <h2 class="case-h reveal">How ratings move<br><span class="dim">matters more than the settings.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Margin of victory and the summer pull-back</strong> gave the real gains; home advantage changed log loss by less than 0.0002, because the model learns it itself.</li><li><strong>Shots on target beat goals.</strong> Adding recent goals made the model slightly worse.</li><li><strong>More features are not automatically better</strong>: every feature together was worse than Elo plus shots on target.</li><li><strong>Limits</strong>: no line-ups, injuries or xG, and the live comparison favours the market, whose closing odds include late team news.</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ Next project ============ -->
+    <a class="next-project" href="rag.html">
+      <span class="label">Next project</span>
+      <span class="next-title">Laws of the Game RAG<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>2026</span></span>
+    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <a class="mono" href="#main">Back to top ↑</a>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

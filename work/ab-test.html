@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A/B Test Analysis · Vasilis Gerontatis</title>
+  <meta name="description" content="Frequentist and Bayesian analysis of a landing-page experiment on about 290,000 users: no lift (p = 0.19), so the recommendation is to hold.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://billygeros94.github.io/work/ab-test.html">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "system";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vasilis Gerontatis">
+  <meta property="og:title" content="A/B Test Analysis · Vasilis Gerontatis">
+  <meta property="og:description" content="Frequentist and Bayesian analysis of a landing-page experiment on about 290,000 users: no lift (p = 0.19), so the recommendation is to hold.">
+  <meta property="og:url" content="https://billygeros94.github.io/work/ab-test.html">
+  <meta property="og:image" content="https://billygeros94.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="../index.html">Vasilis Gerontatis</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#contact">Contact</a>
+      <!-- blog:nav --><!-- /blog:nav -->
+    </nav>
+    <div class="topbar-right">
+      <span class="mono muted clock-line">Livadeia, GR · <span data-clock>--:--</span></span>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Main">
+      <a class="menu-link" href="../index.html#work"><span class="mono muted">01</span>Work</a>
+      <a class="menu-link" href="../index.html#about"><span class="mono muted">02</span>About</a>
+      <a class="menu-link" href="../index.html#stack"><span class="mono muted">03</span>Stack</a>
+      <a class="menu-link" href="../index.html#contact"><span class="mono muted">04</span>Contact</a>
+      <!-- blog:menu --><!-- /blog:menu -->
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-theme">
+        <span class="mono muted">Theme</span>
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
+      <span class="menu-socials">
+        <a class="mono" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+
+  <main id="main" class="case">
+    <!-- ============ Header ============ -->
+    <header class="case-head">
+      <a class="back mono" href="../index.html#work">← All work</a>
+      <span class="label">(04) — Case study</span>
+      <h1 class="case-title">A/B Test Analysis<br><span class="dim">a landing page that should not ship.</span></h1>
+      <div class="case-intro">
+        <p class="case-lede">Frequentist and Bayesian analysis of a landing-page experiment on about 290,000 users. The recommendation: hold, and keep the current page.</p>
+        <dl class="facts case-meta">
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Type</dt><dd>Statistics · Experimentation</dd></div>
+          <div><dt>Stack</dt><dd>R · tidyverse · renv</dd></div>
+          <div><dt>Report</dt><dd>R Markdown, every number computed</dd></div>
+          <div><dt>Data</dt><dd>Public practice dataset · Jan 2017</dd></div>
+        </dl>
+      </div>
+      <div class="case-links"><a class="pill pill-primary" href="https://github.com/BillyGeros94/ab-testing-analysis" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </header>
+
+    <figure class="case-hero reveal">
+      <div class="project-media project-media--type case-media">
+        <div class="type-tile">
+          <span class="mono muted">~290K users · landing-page test</span>
+          <svg class="posterior" viewBox="0 0 400 140" aria-hidden="true">
+            <path class="curve-a" d="M10 130 C 110 130, 140 20, 175 20 S 240 130, 340 130"/>
+            <path class="curve-b" d="M60 130 C 150 130, 180 34, 212 34 S 280 130, 390 130"/>
+            <line x1="0" y1="130.5" x2="400" y2="130.5"/>
+          </svg>
+          <span class="type-big">A <span class="dim">/</span> B</span>
+        </div>
+      </div>
+    </figure>
+
+    <div class="stats case-stats">
+        <div class="stat reveal"><span class="stat-num">11.88%</span><span class="mono muted">Treatment · control 12.04%</span></div>
+        <div class="stat reveal"><span class="stat-num">0.19</span><span class="mono muted">p-value, two-sided</span></div>
+        <div class="stat reveal"><span class="stat-num">9.5%</span><span class="mono muted">Chance treatment is better</span></div>
+        <div class="stat reveal"><span class="stat-num">+0.08</span><span class="mono muted">Upper CI, pp · target +0.75</span></div>
+    </div>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(01) — Problem</span>
+        <h2 class="case-h reveal">Did the new page<br><span class="dim">convert better?</span></h2>
+      </div>
+      <div class="case-body">
+        <p>The experiment compared a new landing page with the current one. The minimum lift worth shipping was set at +0.75 percentage points of conversion. The job: decide whether to roll the new page out, and show that the decision holds up.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(02) — Data</span>
+        <h2 class="case-h reveal">294,478 rows,<br><span class="dim">290,584 users.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>The public practice dataset from Udacity’s A/B testing course, with a user-to-country table. The experiment was not run first-hand, so its design is reconstructed.</p>
+        <p>Cleaning removes 3,893 rows where the group and the landing page disagree and one duplicate, keeping each user’s earliest exposure: 145,274 users in control and 145,310 in treatment.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(03) — Approach</span>
+        <h2 class="case-h reveal">Two schools of statistics,<br><span class="dim">one decision.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Frequentist</strong>: a two-sided z-test for the difference in proportions, with a 95% confidence interval.</li><li><strong>Bayesian</strong>: a Beta(1,1) prior per group, posterior samples for P(treatment > control), and the posterior mass inside ±0.3 pp.</li><li><strong>Segments</strong>: per-country tests with a Holm correction and a treatment × country interaction test.</li><li><strong>Reproducible</strong>: renv pins the packages, and the report computes every number and chart from the data.</li></ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(04) — Results</span>
+        <h2 class="case-h reveal">No lift,<br><span class="dim">and the target is ruled out.</span></h2>
+      </div>
+      <div class="case-body">
+        <figure class="chart-fig">
+        <div class="chart-wide"><svg class="chart" viewBox="0 0 640 162" role="img" aria-labelledby="ab-tw ab-dw">
+          <title id="ab-tw">Difference in conversion, treatment minus control, in percentage points</title>
+          <desc id="ab-dw">Observed difference minus 0.16 points, 95% confidence interval minus 0.39 to plus 0.08. The planned target lift of plus 0.75 points lies far outside the interval.</desc>
+          <line class="c-grid" x1="95.0" y1="30" x2="95.0" y2="120"/><text class="c-tick" x="95.0" y="140" text-anchor="middle">-0.4</text><line class="c-grid" x1="245.0" y1="30" x2="245.0" y2="120"/><text class="c-tick" x="245.0" y="140" text-anchor="middle">0</text><line class="c-grid" x1="395.0" y1="30" x2="395.0" y2="120"/><text class="c-tick" x="395.0" y="140" text-anchor="middle">+0.4</text><line class="c-grid" x1="545.0" y1="30" x2="545.0" y2="120"/><text class="c-tick" x="545.0" y="140" text-anchor="middle">+0.8</text>
+          <line class="c-zero" x1="245.0" y1="22" x2="245.0" y2="124"/>
+          <line class="c-target" x1="526.2" y1="22" x2="526.2" y2="124"/>
+          <text class="c-label" x="518.2" y="36" text-anchor="end">Target +0.75</text>
+          <g class="c-hit"><title>Observed −0.16 pp, 95% CI −0.39 to +0.08</title>
+          <line class="c-ci" x1="98.7" y1="80" x2="275.0" y2="80"/>
+          <line class="c-ci" x1="98.7" y1="72" x2="98.7" y2="88"/>
+          <line class="c-ci" x1="275.0" y1="72" x2="275.0" y2="88"/>
+          <circle class="c-dot" cx="185.0" cy="80" r="6"/>
+          <text class="c-label c-strong" x="185.0" y="62" text-anchor="middle">−0.16 pp</text>
+          <text class="c-note" x="185.0" y="108" text-anchor="middle">95% CI −0.39 to +0.08</text></g>
+          <text class="c-tick" x="620" y="158" text-anchor="end">percentage points</text>
+        </svg></div>
+          <div class="chart-narrow"><svg class="chart" viewBox="0 0 360 162" role="img" aria-labelledby="ab-tn ab-dn">
+          <title id="ab-tn">Difference in conversion, treatment minus control, in percentage points</title>
+          <desc id="ab-dn">Observed difference minus 0.16 points, 95% confidence interval minus 0.39 to plus 0.08. The planned target lift of plus 0.75 points lies far outside the interval.</desc>
+          <line class="c-grid" x1="60.0" y1="30" x2="60.0" y2="120"/><text class="c-tick" x="60.0" y="140" text-anchor="middle">-0.4</text><line class="c-grid" x1="140.0" y1="30" x2="140.0" y2="120"/><text class="c-tick" x="140.0" y="140" text-anchor="middle">0</text><line class="c-grid" x1="220.0" y1="30" x2="220.0" y2="120"/><text class="c-tick" x="220.0" y="140" text-anchor="middle">+0.4</text><line class="c-grid" x1="300.0" y1="30" x2="300.0" y2="120"/><text class="c-tick" x="300.0" y="140" text-anchor="middle">+0.8</text>
+          <line class="c-zero" x1="140.0" y1="22" x2="140.0" y2="124"/>
+          <line class="c-target" x1="290.0" y1="22" x2="290.0" y2="124"/>
+          <text class="c-label" x="282.0" y="36" text-anchor="end">Target +0.75</text>
+          <g class="c-hit"><title>Observed −0.16 pp, 95% CI −0.39 to +0.08</title>
+          <line class="c-ci" x1="62.0" y1="80" x2="156.0" y2="80"/>
+          <line class="c-ci" x1="62.0" y1="72" x2="62.0" y2="88"/>
+          <line class="c-ci" x1="156.0" y1="72" x2="156.0" y2="88"/>
+          <circle class="c-dot" cx="108.0" cy="80" r="6"/>
+          <text class="c-label c-strong" x="108.0" y="62" text-anchor="middle">−0.16 pp</text>
+          <text class="c-note" x="108.0" y="108" text-anchor="middle">95% CI −0.39 to +0.08</text></g>
+          <text class="c-tick" x="340" y="158" text-anchor="end">percentage points</text>
+        </svg></div>
+          <figcaption class="mono muted">Fig. 01 — Treatment minus control, percentage points, with the 95% confidence interval.</figcaption>
+        </figure>
+        <p>Treatment converted at 11.88% against 12.04% for control (p = 0.19). The test needed about 30,340 users per group to detect +0.75 pp and had about 145,000. The interval tops out at +0.08 pp, so a lift of the planned size is ruled out, not merely undetected. The Bayesian posterior gives about a 9.5% chance that the new page is better.</p>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Validity check</th><th>Result</th><th>Reading</th></tr></thead><tbody><tr><td>Sample ratio mismatch</td><td>p = 0.95</td><td>The 50/50 split held</td></tr><tr><td>Effect by week</td><td>−0.16, −0.16, −0.14, −0.16 pp</td><td>Stable: no novelty effect</td></tr><tr><td>Without the 3,893 mismatched users</td><td>Δ = −0.14 pp, p = 0.23</td><td>Same decision</td></tr><tr><td>Treatment × country</td><td>p = 0.29</td><td>No country differs</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(05) — What I learned</span>
+        <h2 class="case-h reveal">A clear “no”<br><span class="dim">is a result.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Hold</strong>: keep the current page.</li><li><strong>Measure value, not just clicks</strong>: the analysis covers conversion only; a next test should track revenue per user with a pre-registered minimum lift and a fixed horizon.</li><li><strong>Limits</strong>: no correction for peeking, so if the test was stopped early the p-values are optimistic; country estimates are noisy.</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ Next project ============ -->
+    <a class="next-project" href="football.html">
+      <span class="label">Next project</span>
+      <span class="next-title">Football Odds Predictor<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>2026</span></span>
+    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <a class="mono" href="#main">Back to top ↑</a>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

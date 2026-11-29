@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Recommender · Vasilis Gerontatis</title>
+  <meta name="description" content="Four recommenders built from scratch on 26M MovieLens ratings and compared with baselines; an EASE + UV hybrid beats popularity for new users. FastAPI and a live Streamlit app.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://billygeros94.github.io/work/movies.html">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || "system";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vasilis Gerontatis">
+  <meta property="og:title" content="Movie Recommender · Vasilis Gerontatis">
+  <meta property="og:description" content="Four recommenders built from scratch on 26M MovieLens ratings and compared with baselines; an EASE + UV hybrid beats popularity for new users. FastAPI and a live Streamlit app.">
+  <meta property="og:url" content="https://billygeros94.github.io/work/movies.html">
+  <meta property="og:image" content="https://billygeros94.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <a class="brand" href="../index.html">Vasilis Gerontatis</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="page">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#contact">Contact</a>
+      <!-- blog:nav --><!-- /blog:nav -->
+    </nav>
+    <div class="topbar-right">
+      <span class="mono muted clock-line">Livadeia, GR · <span data-clock>--:--</span></span>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label="Main">
+      <a class="menu-link" href="../index.html#work"><span class="mono muted">01</span>Work</a>
+      <a class="menu-link" href="../index.html#about"><span class="mono muted">02</span>About</a>
+      <a class="menu-link" href="../index.html#stack"><span class="mono muted">03</span>Stack</a>
+      <a class="menu-link" href="../index.html#contact"><span class="mono muted">04</span>Contact</a>
+      <!-- blog:menu --><!-- /blog:menu -->
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-theme">
+        <span class="mono muted">Theme</span>
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-set="system" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-set="light" aria-label="Light theme" title="Light">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span></span>
+      <span class="menu-socials">
+        <a class="mono" href="https://github.com/BillyGeros94" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" href="https://www.linkedin.com/in/vasilis-gerontatis-46169814a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </span>
+    </div>
+  </div>
+
+  <main id="main" class="case">
+    <!-- ============ Header ============ -->
+    <header class="case-head">
+      <a class="back mono" href="../index.html#work">← All work</a>
+      <span class="label">(03) — Case study</span>
+      <h1 class="case-title">Movie Recommender<br><span class="dim">four models from scratch, one honest benchmark.</span></h1>
+      <div class="case-intro">
+        <p class="case-lede">Content-based filtering, user- and item-based collaborative filtering and UV matrix factorisation, built from scratch on MovieLens and compared with simple baselines on the same held-out ratings. Served through FastAPI and a live Streamlit app.</p>
+        <dl class="facts case-meta">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Type</dt><dd>Recommender systems · Live app</dd></div>
+          <div><dt>Stack</dt><dd>Python · NumPy · sparse matrices</dd></div>
+          <div><dt>Serving</dt><dd>FastAPI · Streamlit · pytest</dd></div>
+          <div><dt>Data</dt><dd>MovieLens · 26M ratings</dd></div>
+        </dl>
+      </div>
+      <div class="case-links"><a class="pill pill-primary" href="https://movie-recommender-billygeros.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> <a class="pill" href="https://github.com/BillyGeros94/movie-recommendation-system" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </header>
+
+    <figure class="case-hero reveal">
+      <div class="project-media case-media"><img src="../assets/work/movies.webp" alt="Movie Recommender app: search and rate movies to get recommendations" width="1436" height="818" fetchpriority="high" draggable="false"></div>
+    </figure>
+
+    <div class="stats case-stats">
+        <div class="stat reveal"><span class="stat-num">0.770</span><span class="mono muted">RMSE · baseline 0.850</span></div>
+        <div class="stat reveal"><span class="stat-num">0.091</span><span class="mono muted">New-user precision@10 · popular 0.049</span></div>
+        <div class="stat reveal"><span class="stat-num">26M</span><span class="mono muted">Ratings after filtering</span></div>
+        <div class="stat reveal"><span class="stat-num">4 GB</span><span class="mono muted">RAM the pipeline runs in</span></div>
+    </div>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(01) — Problem</span>
+        <h2 class="case-h reveal">Does a better rating model<br><span class="dim">pick better movies?</span></h2>
+      </div>
+      <div class="case-body">
+        <p>A recommender has a large catalogue and a user with unknown preferences over most of it. The usual tables score how well a model predicts ratings; the harder question is whether it picks 10 movies the user will actually watch and like.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(02) — Data</span>
+        <h2 class="case-h reveal">Active users,<br><span class="dim">established movies.</span></h2>
+      </div>
+      <div class="case-body">
+        <p>MovieLens <code>ml-latest</code>: 33.8M ratings, 86K movies, 331K users. An iterative co-filter keeps users and movies with at least 100 ratings, applied until it stabilises: 25.9M ratings, 11,943 movies, 81,612 users. The matrix is still 97.34% empty.</p>
+        <p>The split is per-user and chronological, 80/20: each user is tested on ratings that came after the ones the model saw (20.7M train, 5.2M test). Settings were tuned on a separate validation split, not the test set.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(03) — Approach</span>
+        <h2 class="case-h reveal">Four models,<br><span class="dim">four baselines.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Content-based</strong>: TF-IDF over genres and genome tags; a user profile weighted by how much they liked each movie.</li><li><strong>User- and item-based CF</strong>: similarities on residuals after user and movie offsets, shrunk when overlap is small; item similarities computed in blocks.</li><li><strong>UV decomposition</strong>: 50 latent factors plus biases, learned with mini-batch SGD and L2 regularisation.</li><li><strong>New users</strong>: EASE shortlists the 30 movies someone is most likely to watch, then UV orders them by taste, with no retraining.</li><li><strong>Engineering</strong>: sparse matrices and batched evaluation let the full pipeline run on a 4 GB laptop; the API is stateless and the artifacts hold no user data.</li></ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(04) — Results</span>
+        <h2 class="case-h reveal">Accurate ratings<br><span class="dim">are not good picks.</span></h2>
+      </div>
+      <div class="case-body">
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Model</th><th class="num">RMSE</th><th class="num">Precision@10 (full catalogue)</th><th class="num">Coverage</th></tr></thead><tbody><tr><td>Popularity</td><td class="num">–</td><td class="num">0.116</td><td class="num">1.2%</td></tr><tr><td>Bias (user + movie)</td><td class="num">0.850</td><td class="num">0.029</td><td class="num">0.2%</td></tr><tr><td>Content-based</td><td class="num">0.910</td><td class="num">0.056</td><td class="num">15.3%</td></tr><tr><td>User-based CF</td><td class="num">0.790</td><td class="num">0.052</td><td class="num">4.7%</td></tr><tr><td>Item-based CF</td><td class="num">0.779</td><td class="num">0.039</td><td class="num">10.0%</td></tr><tr class="is-strong"><td>UV decomposition</td><td class="num">0.770</td><td class="num">0.041</td><td class="num">9.1%</td></tr></tbody></table></div>
+        <p>UV is the most accurate model, cutting RMSE from 0.850 to 0.770. But when each model picks 10 movies from the whole catalogue, none of the four beats a plain most-popular list: they estimate ratings, not what people will watch.</p>
+        <p>Adding a model of what people watch fixes that for new users: the EASE + UV hybrid beats popularity.</p>
+        <figure class="chart-fig">
+        <div class="chart-wide"><svg class="chart" viewBox="0 0 640 190" role="img" aria-labelledby="mv-tw mv-dw">
+          <title id="mv-tw">Precision at 10 for new users, check on 1,000 other test users</title>
+          <desc id="mv-dw">From 5 ratings: hybrid 0.073, popularity 0.047. From 20 ratings: hybrid 0.091, popularity 0.049.</desc>
+          <g class="c-legend"><rect class="c-bar" x="0" y="2" width="10" height="10" rx="2"/><text class="c-tick" x="16" y="11">EASE + UV hybrid</text><rect class="c-bar-dim" x="170" y="2" width="10" height="10" rx="2"/><text class="c-tick" x="186" y="11">Most-popular list</text></g>
+          <line class="c-axis" x1="150" y1="32" x2="150" y2="182"/>
+          <text class="c-label" x="0" y="62">From 5 ratings</text><g class="c-hit"><title>From 5 ratings, hybrid: precision@10 0.073</title><path class="c-bar" d="M150.0 40.0H408.8Q412.8 40.0 412.8 44.0V54.0Q412.8 58.0 408.8 58.0H150.0Z"/><text class="c-value c-strong" x="420.8" y="53">Hybrid 0.073</text></g><g class="c-hit"><title>From 5 ratings, popularity: precision@10 0.047</title><path class="c-bar-dim" d="M150.0 62.0H315.2Q319.2 62.0 319.2 66.0V76.0Q319.2 80.0 315.2 80.0H150.0Z"/><text class="c-value" x="327.2" y="75">Popularity 0.047</text></g><text class="c-label" x="0" y="132">From 20 ratings</text><g class="c-hit"><title>From 20 ratings, hybrid: precision@10 0.091</title><path class="c-bar" d="M150.0 110.0H473.6Q477.6 110.0 477.6 114.0V124.0Q477.6 128.0 473.6 128.0H150.0Z"/><text class="c-value c-strong" x="485.6" y="123">Hybrid 0.091</text></g><g class="c-hit"><title>From 20 ratings, popularity: precision@10 0.049</title><path class="c-bar-dim" d="M150.0 132.0H322.4Q326.4 132.0 326.4 136.0V146.0Q326.4 150.0 322.4 150.0H150.0Z"/><text class="c-value" x="334.4" y="145">Popularity 0.049</text></g>
+        </svg></div>
+          <div class="chart-narrow"><svg class="chart" viewBox="0 0 360 210" role="img" aria-labelledby="mv-tn mv-dn">
+          <title id="mv-tn">Precision at 10 for new users, check on 1,000 other test users</title>
+          <desc id="mv-dn">From 5 ratings: hybrid 0.073, popularity 0.047. From 20 ratings: hybrid 0.091, popularity 0.049.</desc>
+          <g class="c-legend"><rect class="c-bar" x="0" y="2" width="10" height="10" rx="2"/><text class="c-tick" x="16" y="11">EASE + UV hybrid</text><rect class="c-bar-dim" x="170" y="2" width="10" height="10" rx="2"/><text class="c-tick" x="186" y="11">Most-popular list</text></g>
+          <line class="c-axis" x1="0" y1="40" x2="0" y2="202"/>
+          <text class="c-label" x="0" y="50">From 5 ratings</text><g class="c-hit"><title>From 5 ratings, hybrid: precision@10 0.073</title><path class="c-bar" d="M0.0 58.0H163.9Q167.9 58.0 167.9 62.0V72.0Q167.9 76.0 163.9 76.0H0.0Z"/><text class="c-value c-strong" x="175.9" y="71">Hybrid 0.073</text></g><g class="c-hit"><title>From 5 ratings, popularity: precision@10 0.047</title><path class="c-bar-dim" d="M0.0 80.0H104.1Q108.1 80.0 108.1 84.0V94.0Q108.1 98.0 104.1 98.0H0.0Z"/><text class="c-value" x="116.1" y="93">Popularity 0.047</text></g><text class="c-label" x="0" y="132">From 20 ratings</text><g class="c-hit"><title>From 20 ratings, hybrid: precision@10 0.091</title><path class="c-bar" d="M0.0 140.0H205.3Q209.3 140.0 209.3 144.0V154.0Q209.3 158.0 205.3 158.0H0.0Z"/><text class="c-value c-strong" x="217.3" y="153">Hybrid 0.091</text></g><g class="c-hit"><title>From 20 ratings, popularity: precision@10 0.049</title><path class="c-bar-dim" d="M0.0 162.0H108.7Q112.7 162.0 112.7 166.0V176.0Q112.7 180.0 108.7 180.0H0.0Z"/><text class="c-value" x="120.7" y="175">Popularity 0.049</text></g>
+        </svg></div>
+          <figcaption class="mono muted">Fig. 01 — Precision@10 for new users, on 1,000 test users outside the evaluation sample.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-side">
+        <span class="label">(05) — What I learned</span>
+        <h2 class="case-h reveal">Measure the task<br><span class="dim">you actually care about.</span></h2>
+      </div>
+      <div class="case-body">
+        <ul class="points"><li><strong>Good rating accuracy does not imply good top-10 selection</strong>: content-based had the worst RMSE but the best full-catalogue precision of the four.</li><li><strong>Popularity’s score costs variety</strong>: it reaches 1.2% of the catalogue, UV 9.1%.</li><li><strong>Offline metrics only see movies people rated</strong>, so only a live test could show which list people prefer.</li></ul>
+      </div>
+    </section>
+
+    <!-- ============ Next project ============ -->
+    <a class="next-project" href="ab-test.html">
+      <span class="label">Next project</span>
+      <span class="next-title">A/B Test Analysis<span class="next-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span class="mono muted">Livadeia, GR · <span data-clock>--:--</span> · ©<span data-year>2026</span></span>
+    <span class="mono muted">Designed &amp; built by Vasilis Gerontatis</span>
+    <a class="mono" href="#main">Back to top ↑</a>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
