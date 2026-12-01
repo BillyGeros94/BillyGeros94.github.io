@@ -383,8 +383,15 @@
       t0 = performance.now();
     }
 
+    const highContrast = matchMedia("(forced-colors: active)");
     function readColours() {
       const cs = getComputedStyle(root);
+      if (highContrast.matches) {
+        // Windows High Contrast does not recolour canvas pixels: draw in the system text colour
+        const sys = getComputedStyle(canvas).color;
+        colours = { text: sys, muted: sys, line: sys };
+        return;
+      }
       colours = { text: cs.getPropertyValue("--text").trim(), muted: cs.getPropertyValue("--muted").trim(), line: cs.getPropertyValue("--line").trim() };
     }
 
@@ -491,6 +498,7 @@
       { title: "Back in Black", by: "AC/DC · Back in Black · 1980", id: "08mG3Y1vljYA6bvDt4Wqkj" },
       { title: "Lonely Boy", by: "The Black Keys · El Camino · 2011", id: "5G1sTBGbZT5o4PNRc75RKI" },
       { title: "Supersonic", by: "Oasis · Definitely Maybe · 1994", id: "1ARsfVEoLWiJaikVJtvjDu" },
+      { title: "Jerk It Out", by: "Caesars · Love for the Streets · 2002", id: "5XMjXjwCkJVmk0AHm7z8IV" },
     ];
     let open = null, last = -1;
     function pick() {

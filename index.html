@@ -147,11 +147,11 @@
         </article>
 
         <article class="card card-photo reveal" aria-label="Portrait">
-          <!-- Replace with assets/portrait.webp when the photo is ready -->
-          <div class="portrait-placeholder">
-            <span class="mono">VG</span>
-            <span class="mono muted small">Portrait · coming soon</span>
-          </div>
+          <!-- Transparent background, so the card colour shows through in both themes -->
+          <img class="portrait" src="assets/portrait-600.webp"
+               srcset="assets/portrait-600.webp 600w, assets/portrait-1000.webp 1000w"
+               sizes="(max-width: 640px) 92vw, 480px"
+               width="600" height="806" alt="Vasilis Gerontatis" fetchpriority="high" decoding="async">
         </article>
 
         <article class="card card-facts reveal">
