@@ -121,7 +121,7 @@
         <div class="stat reveal"><span class="stat-num">0.770</span><span class="mono muted">RMSE · baseline 0.850</span></div>
         <div class="stat reveal"><span class="stat-num">0.091</span><span class="mono muted">New-user precision@10 · popular 0.049</span></div>
         <div class="stat reveal"><span class="stat-num">26M</span><span class="mono muted">Ratings after filtering</span></div>
-        <div class="stat reveal"><span class="stat-num">4 GB</span><span class="mono muted">RAM the pipeline runs in</span></div>
+        <div class="stat reveal"><span class="stat-num">11,943</span><span class="mono muted">Movies after filtering</span></div>
     </div>
 
     <section class="case-section">
@@ -151,7 +151,7 @@
         <h2 class="case-h reveal">Four models,<br><span class="dim">four baselines.</span></h2>
       </div>
       <div class="case-body">
-        <ul class="points"><li><strong>Content-based</strong>: TF-IDF over genres and genome tags; a user profile weighted by how much they liked each movie.</li><li><strong>User- and item-based CF</strong>: similarities on residuals after user and movie offsets, shrunk when overlap is small; item similarities computed in blocks.</li><li><strong>UV decomposition</strong>: 50 latent factors plus biases, learned with mini-batch SGD and L2 regularisation.</li><li><strong>New users</strong>: EASE shortlists the 30 movies someone is most likely to watch, then UV orders them by taste, with no retraining.</li><li><strong>Engineering</strong>: sparse matrices and batched evaluation let the full pipeline run on a 4 GB laptop; the API is stateless and the artifacts hold no user data.</li></ul>
+        <ul class="points"><li><strong>Content-based</strong>: TF-IDF over genres and genome tags; a user profile weighted by how much they liked each movie.</li><li><strong>User- and item-based CF</strong>: similarities on residuals after user and movie offsets, shrunk when overlap is small; item similarities computed in blocks.</li><li><strong>UV decomposition</strong>: 50 latent factors plus biases, learned with mini-batch SGD and L2 regularisation.</li><li><strong>New users</strong>: EASE shortlists the 30 movies someone is most likely to watch, then UV orders them by taste, with no retraining.</li><li><strong>Engineering</strong>: sparse matrices and batched evaluation keep training within a free Colab instance; the app only loads the trained artifacts; the API is stateless and the artifacts hold no user data.</li></ul>
       </div>
     </section>
 
