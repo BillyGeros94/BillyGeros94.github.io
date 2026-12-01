@@ -976,3 +976,39 @@ code {
 .live-num { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 300; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .live-record .note { margin: 0; }
 @media (max-width: 640px) { .live-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Easter egg: click the name in the footer ---------- */
+[data-egg] { -webkit-user-select: none; user-select: none; }
+.np {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at center, #10100e 0%, #040403 75%);
+  color: #ededeb; opacity: 0; transition: opacity .9s var(--ease);
+}
+.np.on { opacity: 1; }
+.np::before {
+  content: ""; position: absolute; inset: -50%; opacity: .12; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(4) infinite;
+}
+.np-inner { position: relative; width: min(34rem, 100% - 2 * var(--gutter)); text-align: center; }
+.np-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: #8d8c87; }
+.np-label::before {
+  content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .7em; border-radius: 50%;
+  background: #ededeb; vertical-align: .08em; animation: np-pulse 1.6s ease-in-out infinite;
+}
+@keyframes np-pulse { 50% { opacity: .25; } }
+.np-line {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400; line-height: 1.02;
+  font-size: clamp(2.6rem, 8vw, 5.5rem); margin: 1.2rem 0 .6rem; letter-spacing: .04em;
+  transition: letter-spacing 2.4s var(--ease);
+}
+.np.on .np-line { letter-spacing: -.01em; }
+.np-by { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; color: #8d8c87; }
+.np-player { margin: 2rem 0 1.4rem; border-radius: 12px; overflow: hidden; background: #121212; height: 80px; }
+.np-player iframe { display: block; width: 100%; height: 80px; border: 0; }
+.np-hint { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; color: #45443f; }
+.np-close { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) {
+  .np, .np-line { transition: none; }
+  .np::before, .np-label::before { animation: none; }
+}

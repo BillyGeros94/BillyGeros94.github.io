@@ -1,36 +1,104 @@
 <!doctype html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Vasilis Gerontatis</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="dark light">
-  <!-- GitHub Pages serves this page at any missing address, so every link starts from the site root -->
-  <script>
-    (function () {
-      var t = localStorage.getItem("theme") || "system";
-      document.documentElement.setAttribute("data-theme", t);
-      document.documentElement.classList.add("js");
-    })();
-  </script>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070706">
+  <!-- GitHub Pages serves this page at any missing address, so every link starts from the site root.
+       Always dark on purpose: a crime-caper freeze frame, the missing page introduced like a character. -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body.caper { background: #070706; min-height: 100vh; overflow-x: hidden; }
+
+    /* cinema letterbox bars */
+    .bar { position: fixed; left: 0; right: 0; height: 7vh; background: #000; z-index: 4; pointer-events: none; }
+    .bar.top { top: 0; } .bar.bottom { bottom: 0; }
+
+    /* the freeze frame: a halftone wash with a hard side light */
+    .frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .frame::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 78% 40%, rgba(237, 237, 235, .10), transparent 70%);
+    }
+    .frame::after {
+      content: ""; position: absolute; inset: 0; opacity: .35;
+      background-image: radial-gradient(rgba(237, 237, 235, .22) 1px, transparent 1.4px);
+      background-size: 6px 6px;
+      -webkit-mask-image: radial-gradient(ellipse 55% 75% at 78% 40%, #000 0%, transparent 75%);
+              mask-image: radial-gradient(ellipse 55% 75% at 78% 40%, #000 0%, transparent 75%);
+    }
+    .caper .grain { opacity: .14; z-index: 3; }
+
+    /* camera flash at the moment of the freeze */
+    .flash { position: fixed; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; animation: flash .7s ease-out .35s; }
+    @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+    .caper .topbar { position: relative; z-index: 6; margin-top: 7vh; }
+    .caper main {
+      position: relative; z-index: 2; min-height: calc(100vh - 14vh - 4.5rem);
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 2rem; padding-bottom: calc(7vh + 2rem);
+    }
+
+    .slate { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: #8d8c87; }
+
+    /* the big number: heavy, tight, with a motion echo as if caught mid-move */
+    .num {
+      font-family: var(--font-sans); font-weight: 600; text-transform: uppercase;
+      font-size: clamp(6rem, 24vw, 20rem); line-height: .82; letter-spacing: -.08em;
+      color: #ededeb; margin: 1rem 0 0 -.05em;
+      text-shadow: -10px 0 0 rgba(237, 237, 235, .08), -22px 0 0 rgba(237, 237, 235, .04);
+    }
+
+    /* the character card, slapped on like a freeze-frame caption */
+    .tag {
+      align-self: flex-start; margin: -1.6rem 0 0 .4rem; position: relative;
+      background: #ededeb; color: #0a0a09; padding: .7rem 1.1rem .8rem; border-radius: 2px; max-width: max-content;
+      transform: rotate(-2.5deg); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .9);
+      animation: slap .45s cubic-bezier(.2, 1.4, .4, 1) .55s both;
+    }
+    .tag-name { display: block; font-family: var(--font-sans); font-weight: 600; font-size: clamp(1.3rem, 3.4vw, 2.2rem); letter-spacing: -.02em; text-transform: uppercase; line-height: 1; }
+    .tag-aka { display: block; margin-top: .4rem; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #45443f; }
+    @keyframes slap { from { transform: rotate(-9deg) scale(1.6); opacity: 0; } to { transform: rotate(-2.5deg) scale(1); opacity: 1; } }
+
+    /* the narrator */
+    .voice { max-width: 36rem; margin-top: 2.4rem; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; color: #c9c8c2; }
+    .voice-tag { display: block; margin-bottom: .6rem; font-family: var(--font-mono); font-style: normal; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #8d8c87; }
+
+    .credit { display: block; margin-top: 2.6rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: #45443f; }
+
+    @media (max-width: 600px) { .tag { margin-top: .5rem; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flash { display: none; } .tag { animation: none; }
+    }
+  </style>
 </head>
-<body>
+<body class="caper">
+  <div class="frame" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="bar top" aria-hidden="true"></div>
+  <div class="bar bottom" aria-hidden="true"></div>
+
   <header class="topbar">
     <a class="brand" href="/">Vasilis Gerontatis</a>
   </header>
-  <main class="section contact" id="main">
-    <span class="label">Error 404</span>
-    <h1 class="mega">Not found<span class="stop" aria-hidden="true"></span></h1>
-    <p class="lede">This page does not exist, or it has moved. The work, the stack and the contact details are all on the home page.</p>
+  <main class="section" id="main">
+    <span class="slate">Error 404 · Scene missing · Take 1</span>
+    <h1 class="num">404</h1>
+    <p class="tag"><span class="tag-name">The page</span><span class="tag-aka">a.k.a. "Not found" · whereabouts unknown</span></p>
+    <p class="voice"><span class="voice-tag">Voice-over</span>Here's the thing about pages, sunshine. Some get moved, some get binned, and some were never there to begin with. This one? Nobody's talking.</p>
     <div class="contact-row" style="margin-top: 2rem">
       <a class="pill pill-primary" href="/">Back to the home page</a>
       <a class="pill" href="/#work">See the work</a>
     </div>
+    <span class="credit">A Vasilis Gerontatis production</span>
   </main>
 </body>
 </html>

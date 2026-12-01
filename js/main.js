@@ -471,6 +471,65 @@
     }).observe(canvas);
   }
 
+  // Easter egg for anyone who opens the browser console
+  function initConsoleNote() {
+    console.log(
+      "%cBy order of the Peaky Blinders.%c\n\nNo snooping in the source, mate. If you like what you see, talk to me instead:\nhttps://billygeros94.github.io/#contact",
+      "font: italic 22px 'Instrument Serif', Georgia, serif;",
+      "font: 12px 'Geist Mono', ui-monospace, monospace; color: #8d8c87;"
+    );
+  }
+
+  // Easter egg: click the name in the footer for what's playing while I code.
+  // The Spotify player loads only when the pop-up opens, and closing it removes the player (and stops the music).
+  function initNowPlaying() {
+    // one song at random each time, never the same one twice in a row (titles are HTML-escaped)
+    const SONGS = [
+      { title: "Rock &amp; Roll Queen", by: "The Subways · Young for Eternity · 2005", id: "75lw5aYrDq0TJsbkqCPRIJ" },
+      { title: "Do I Wanna Know?", by: "Arctic Monkeys · AM · 2013", id: "5FVd6KXrgO9B3JPmC8OPst" },
+      { title: "Club Foot", by: "Kasabian · Kasabian · 2004", id: "6C0xucNj75wRdlejwWIEW1" },
+      { title: "Back in Black", by: "AC/DC · Back in Black · 1980", id: "08mG3Y1vljYA6bvDt4Wqkj" },
+      { title: "Lonely Boy", by: "The Black Keys · El Camino · 2011", id: "5G1sTBGbZT5o4PNRc75RKI" },
+      { title: "Supersonic", by: "Oasis · Definitely Maybe · 1994", id: "1ARsfVEoLWiJaikVJtvjDu" },
+    ];
+    let open = null, last = -1;
+    function pick() {
+      let i;
+      do { i = Math.floor(Math.random() * SONGS.length); } while (i === last && SONGS.length > 1);
+      last = i;
+      return SONGS[i];
+    }
+    function hide() {
+      if (!open) return;
+      const el = open; open = null;
+      el.classList.remove("on");
+      setTimeout(() => el.remove(), 900);
+    }
+    function show() {
+      if (open) return;
+      open = document.createElement("div");
+      open.className = "np";
+      open.setAttribute("role", "dialog");
+      const song = pick();
+      open.setAttribute("aria-label", "Now playing");
+      const tap = matchMedia("(hover: none)").matches;
+      const line = /[?!]$/.test(song.title) ? song.title : song.title + ".";
+      open.innerHTML = '<div class="np-inner"><span class="np-label">Livadeia · now playing</span>' +
+        '<p class="np-line">' + line + '</p><span class="np-by">' + song.by + '</span>' +
+        '<div class="np-player"><iframe title="' + song.title + ' on Spotify" src="https://open.spotify.com/embed/track/' + song.id + '?theme=0" loading="lazy" ' +
+        'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>' +
+        '<span class="np-hint">' + (tap ? "tap outside" : "click outside or press Esc") + ' · <button type="button" class="np-close">close</button></span></div>';
+      document.body.appendChild(open);
+      requestAnimationFrame(() => requestAnimationFrame(() => open && open.classList.add("on")));
+      open.addEventListener("click", (e) => { if (e.target === open || e.target.classList.contains("np-close")) hide(); });
+      open.querySelector(".np-close").focus({ preventScroll: true });
+    }
+    document.querySelectorAll("[data-egg]").forEach((el) => el.addEventListener("click", show));
+    document.addEventListener("keydown", (e) => { if (open && e.key === "Escape") hide(); });
+  }
+
+  initConsoleNote();
+  initNowPlaying();
   initTheme();
   initMenu();
   initClock();
