@@ -536,8 +536,66 @@
     document.addEventListener("keydown", (e) => { if (open && e.key === "Escape") hide(); });
   }
 
+  // Easter eggs sharing one small toast in the corner:
+  //   flick the theme switch 5 times within 4 s -> booked (yellow card); do it again -> second yellow (red)
+  //   open all four case studies -> mission passed (once)
+  function initToasts() {
+    const region = document.createElement("div");
+    region.className = "toast-region";
+    region.setAttribute("role", "status");          // screen readers announce each toast
+    region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region);
+    let timer = 0;
+    function toast(html) {
+      clearTimeout(timer);
+      region.innerHTML = '<div class="toast">' + html + "</div>";
+      const t = region.firstChild;
+      requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("on")));
+      timer = setTimeout(() => {
+        t.classList.remove("on");
+        setTimeout(() => { if (region.firstChild === t) region.innerHTML = ""; }, 500);
+      }, 4500);
+    }
+    const say = (label, text, card) =>
+      (card ? '<span class="toast-card toast-' + card + '" aria-hidden="true"></span>' : "") +
+      '<span><span class="toast-label">' + label + "</span>" + text + "</span>";
+
+    let last = root.getAttribute("data-theme"), flips = [], bookings = 0;
+    document.querySelectorAll("[data-theme-set]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const theme = b.dataset.themeSet;
+        if (theme === last) return;
+        last = theme;
+        const now = Date.now();
+        flips = flips.filter((t) => now - t < 4000).concat(now);
+        if (flips.length < 5) return;
+        flips = [];
+        bookings += 1;
+        if (bookings === 1) toast(say("Booked", "Persistent theme-switching.", "yellow"));
+        else { toast(say("Second yellow", "Off you go.", "red")); bookings = 0; }
+      })
+    );
+
+    // GTA-style "mission passed" once a visitor has opened all four case studies.
+    // Progress stays in their own browser (localStorage); it shows once, ever.
+    const CASES = ["football", "rag", "movies", "ab-test"];
+    const here = (location.pathname.match(/work\/([a-z-]+)(\.html)?\/?$/) || [])[1];
+    if (CASES.includes(here)) {
+      try {
+        const seen = new Set(JSON.parse(localStorage.getItem("cases-read") || "[]"));
+        seen.add(here);
+        localStorage.setItem("cases-read", JSON.stringify([...seen]));
+        if (CASES.every((c) => seen.has(c)) && !localStorage.getItem("mission-passed")) {
+          localStorage.setItem("mission-passed", "1");
+          setTimeout(() => toast(say("Mission passed", "All four case studies read. Respect +")), 1500);
+        }
+      } catch (e) { /* storage blocked: no mission, nothing breaks */ }
+    }
+  }
+
   initConsoleNote();
   initNowPlaying();
+  initToasts();
   initTheme();
   initMenu();
   initClock();
