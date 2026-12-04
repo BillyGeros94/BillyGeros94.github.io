@@ -805,7 +805,7 @@ code {
   border-bottom: 1px solid var(--line-strong);
 }
 .data-table td { padding: .8rem .75rem .8rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .data-table th:last-child, .data-table td:last-child { padding-right: 0; }
 .data-table tr.is-strong td { color: var(--text); }
 .data-table tr.is-strong td:first-child { font-weight: 450; }

@@ -538,7 +538,7 @@
 
   // Easter eggs sharing one small toast in the corner:
   //   flick the theme switch 5 times within 4 s -> booked (yellow card); do it again -> second yellow (red)
-  //   open all four case studies -> mission passed (once)
+  //   open all five case studies -> mission passed (once)
   function initToasts() {
     const region = document.createElement("div");
     region.className = "toast-region";
@@ -578,7 +578,7 @@
 
     // GTA-style "mission passed" once a visitor has opened all four case studies.
     // Progress stays in their own browser (localStorage); it shows once, ever.
-    const CASES = ["football", "rag", "movies", "ab-test"];
+    const CASES = ["football", "rag", "movies", "ab-test", "foliolab"];
     const here = (location.pathname.match(/work\/([a-z-]+)(\.html)?\/?$/) || [])[1];
     if (CASES.includes(here)) {
       try {
@@ -587,7 +587,7 @@
         localStorage.setItem("cases-read", JSON.stringify([...seen]));
         if (CASES.every((c) => seen.has(c)) && !localStorage.getItem("mission-passed")) {
           localStorage.setItem("mission-passed", "1");
-          setTimeout(() => toast(say("Mission passed", "All four case studies read. Respect +")), 1500);
+          setTimeout(() => toast(say("Mission passed", "All five case studies read. Respect +")), 1500);
         }
       } catch (e) { /* storage blocked: no mission, nothing breaks */ }
     }
