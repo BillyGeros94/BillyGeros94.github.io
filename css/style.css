@@ -451,6 +451,16 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .project:hover .project-media img,
 .project.is-held .project-media img { transform: translateY(4%) scale(1.015); }
 
+/* App screenshots come in two versions, shown opposite to the theme so they stand out:
+   the light app on the dark site, the dark app on the light site */
+.shot-dark { display: none; }
+[data-theme="light"] .shot-light { display: none; }
+[data-theme="light"] .shot-dark { display: block; }
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .shot-light { display: none; }
+  [data-theme="system"] .shot-dark { display: block; }
+}
+
 .project-caption {
   display: grid;
   grid-template-columns: 3rem 1fr;
