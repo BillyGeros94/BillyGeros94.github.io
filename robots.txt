@@ -1,0 +1,3 @@
+# This address only forwards to the site's new home.
+User-agent: *
+Allow: /
